@@ -1,0 +1,79 @@
+# Catálogo semántico de videojuegos - Alineación de esquemas y enlaces RDF
+# Vocabularios externos: Schema.org (esquema) y Wikidata (datos enlazados)
+# Cada correspondencia lleva su justificación en rdfs:comment.
+
+@prefix gg:     <http://example.org/gamegraph#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <https://schema.org/> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix wdt:    <http://www.wikidata.org/prop/direct/> .
+
+#======================================================================
+#  1. Alineación de esquemas (Schema Alignment) - equivalencias
+#======================================================================
+
+# Correspondencia 1: clase Videojuego = schema:VideoGame
+gg:Videojuego owl:equivalentClass schema:VideoGame .
+[] a owl:Axiom ;
+    owl:annotatedSource gg:Videojuego ;
+    owl:annotatedProperty owl:equivalentClass ;
+    owl:annotatedTarget schema:VideoGame ;
+    rdfs:comment "Ambas clases denotan exactamente el mismo conjunto: juegos electrónicos con interfaz e imagen en un dispositivo de video. Todo individuo de gg:Videojuego es un schema:VideoGame y viceversa."@es .
+
+# Correspondencia 2: clase Franquicia = schema:VideoGameSeries
+gg:Franquicia owl:equivalentClass schema:VideoGameSeries .
+[] a owl:Axiom ;
+    owl:annotatedSource gg:Franquicia ;
+    owl:annotatedProperty owl:equivalentClass ;
+    owl:annotatedTarget schema:VideoGameSeries ;
+    rdfs:comment "En el proyecto una franquicia es una saga formada solo por videojuegos (Zelda, Hollow Knight, Hades), que es justo la definición de schema:VideoGameSeries."@es .
+
+#======================================================================
+#  2. Correspondencias parciales (NO equivalencias)
+#     El elemento externo es más general que el nuestro: se usa
+#     rdfs:subClassOf / rdfs:subPropertyOf para no producir inferencias falsas.
+#======================================================================
+
+gg:Estudio rdfs:subClassOf schema:Organization .        # toda organización no es un estudio
+gg:Resena  rdfs:subClassOf schema:Review .              # schema:Review valora cualquier cosa (libros, hoteles...)
+gg:titulo  rdfs:subPropertyOf schema:name .             # schema:name aplica a cualquier recurso
+gg:fechaLanzamientoOriginal rdfs:subPropertyOf schema:datePublished .
+gg:valoraA rdfs:subPropertyOf schema:itemReviewed .
+
+# Wikidata usa estas propiedades para cualquier obra o software, no solo videojuegos.
+# Si se declarara owl:equivalentProperty, el rdfs:domain gg:Videojuego haría que
+# cualquier programa con P178 se infiriera como videojuego (inferencia falsa).
+gg:desarrolladoPor rdfs:subPropertyOf wdt:P178 .        # P178 = developer
+gg:publicadoPor    rdfs:subPropertyOf wdt:P123 .        # P123 = publisher
+gg:tieneGenero     rdfs:subPropertyOf wdt:P136 .        # P136 = genre
+
+#======================================================================
+#  3. Generación de enlaces RDF (RDF Link Generation) - owl:sameAs
+#     Solo se enlaza cuando coinciden título/nombre + desarrollador + fecha
+#     (o fabricante y tipo, en el caso de plataformas), verificado en Wikidata.
+#======================================================================
+
+gg:Hades owl:sameAs wd:Q59756366 .
+[] a owl:Axiom ; owl:annotatedSource gg:Hades ; owl:annotatedProperty owl:sameAs ; owl:annotatedTarget wd:Q59756366 ;
+    rdfs:comment "Wikidata Q59756366: 'Hades', juego de rol de acción de 2020 desarrollado por Supergiant Games. Coinciden título, desarrollador y año."@es .
+
+gg:HollowKnight owl:sameAs wd:Q29300592 .
+[] a owl:Axiom ; owl:annotatedSource gg:HollowKnight ; owl:annotatedProperty owl:sameAs ; owl:annotatedTarget wd:Q29300592 ;
+    rdfs:comment "Wikidata Q29300592: 'Hollow Knight', videojuego de 2017 de Team Cherry. Coinciden título, desarrollador y año."@es .
+
+gg:ZeldaBreathOfTheWild owl:sameAs wd:Q17185964 .
+[] a owl:Axiom ; owl:annotatedSource gg:ZeldaBreathOfTheWild ; owl:annotatedProperty owl:sameAs ; owl:annotatedTarget wd:Q17185964 ;
+    rdfs:comment "Wikidata Q17185964: 'The Legend of Zelda: Breath of the Wild', acción-aventura de 2017 desarrollado por Nintendo. Coinciden título, desarrollador, género y año."@es .
+
+gg:SupergiantGames owl:sameAs wd:Q7643396 .
+[] a owl:Axiom ; owl:annotatedSource gg:SupergiantGames ; owl:annotatedProperty owl:sameAs ; owl:annotatedTarget wd:Q7643396 ;
+    rdfs:comment "Wikidata Q7643396: 'Supergiant Games', desarrollador de videojuegos estadounidense. Coinciden nombre, país y es el desarrollador de Hades en ambas fuentes."@es .
+
+gg:NintendoSwitch owl:sameAs wd:Q19610114 .
+[] a owl:Axiom ; owl:annotatedSource gg:NintendoSwitch ; owl:annotatedProperty owl:sameAs ; owl:annotatedTarget wd:Q19610114 ;
+    rdfs:comment "Wikidata Q19610114: consola de videojuegos Nintendo Switch, fabricada por Nintendo y lanzada en 2017. Coinciden nombre, fabricante y tipo."@es .
+
+# Caso descartado a propósito: el dios griego Hades también se llama "Hades" en
+# Wikidata, pero es una entidad distinta (personaje mitológico, no videojuego).
+# Tener el mismo nombre NO justifica un owl:sameAs.

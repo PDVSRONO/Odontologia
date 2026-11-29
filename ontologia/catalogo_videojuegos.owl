@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="http://example.org/gamegraph#"
+     xml:base="http://example.org/gamegraph"
+     xmlns:gg="http://example.org/gamegraph#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+
+    <owl:Ontology rdf:about="http://example.org/gamegraph">
+        <rdfs:label xml:lang="es">Ontología del Catálogo semántico de videojuegos</rdfs:label>
+        <rdfs:comment xml:lang="es">Primera representación semántica del proyecto: videojuegos, estudios, géneros, plataformas, franquicias, lanzamientos y reseñas.</rdfs:comment>
+        <dcterms:creator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Abimael Frontado Fajardo</dcterms:creator>
+        <dcterms:creator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Frederick Mares Graos</dcterms:creator>
+        <dcterms:creator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Piero Delgado Chipana</dcterms:creator>
+        <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0.1 - avance semana 14</owl:versionInfo>
+    </owl:Ontology>
+
+    <owl:Class rdf:about="http://example.org/gamegraph#Videojuego">
+        <rdfs:label xml:lang="es">Videojuego</rdfs:label>
+        <rdfs:comment xml:lang="es">Título individual del catálogo.</rdfs:comment>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/gamegraph#desarrolladoPor"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/gamegraph#Estudio"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/gamegraph#tieneGenero"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/gamegraph#Genero"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/gamegraph#Estudio">
+        <rdfs:label xml:lang="es">Estudio</rdfs:label>
+        <rdfs:comment xml:lang="es">Empresa que desarrolla y/o publica videojuegos.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/gamegraph#Genero">
+        <rdfs:label xml:lang="es">Género</rdfs:label>
+        <rdfs:comment xml:lang="es">Categoría de juego; los géneros forman una jerarquía mediante esSubgeneroDe.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/gamegraph#Plataforma">
+        <rdfs:label xml:lang="es">Plataforma</rdfs:label>
+        <rdfs:comment xml:lang="es">Sistema en el que se juega (consola, PC, móvil).</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/gamegraph#Franquicia">
+        <rdfs:label xml:lang="es">Franquicia</rdfs:label>
+        <rdfs:comment xml:lang="es">Saga o serie que agrupa varios videojuegos.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/gamegraph#Lanzamiento">
+        <rdfs:label xml:lang="es">Lanzamiento</rdfs:label>
+        <rdfs:comment xml:lang="es">Evento de salida de un videojuego en una plataforma, con fecha y región.</rdfs:comment>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/gamegraph#enPlataforma"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://example.org/gamegraph#Plataforma"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/gamegraph#Resena">
+        <rdfs:label xml:lang="es">Reseña</rdfs:label>
+        <rdfs:comment xml:lang="es">Valoración de un videojuego con puntuación y fuente.</rdfs:comment>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/gamegraph#valoraA"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://example.org/gamegraph#Videojuego"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/gamegraph#Videojuego"/>
+            <rdf:Description rdf:about="http://example.org/gamegraph#Estudio"/>
+            <rdf:Description rdf:about="http://example.org/gamegraph#Genero"/>
+            <rdf:Description rdf:about="http://example.org/gamegraph#Plataforma"/>
+            <rdf:Description rdf:about="http://example.org/gamegraph#Franquicia"/>
+            <rdf:Description rdf:about="http://example.org/gamegraph#Lanzamiento"/>
+            <rdf:Description rdf:about="http://example.org/gamegraph#Resena"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <owl:ObjectProperty rdf:about="http://example.org/gamegraph#desarrolladoPor">
+        <rdfs:label xml:lang="es">desarrollado por</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <rdfs:range rdf:resource="http://example.org/gamegraph#Estudio"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/gamegraph#publicadoPor">
+        <rdfs:label xml:lang="es">publicado por</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <rdfs:range rdf:resource="http://example.org/gamegraph#Estudio"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/gamegraph#tieneGenero">
+        <rdfs:label xml:lang="es">tiene género</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <rdfs:range rdf:resource="http://example.org/gamegraph#Genero"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/gamegraph#perteneceAFranquicia">
+        <rdfs:label xml:lang="es">pertenece a franquicia</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <rdfs:range rdf:resource="http://example.org/gamegraph#Franquicia"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/gamegraph#tieneLanzamiento">
+        <rdfs:label xml:lang="es">tiene lanzamiento</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <rdfs:range rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/gamegraph#enPlataforma">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:label xml:lang="es">en plataforma</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <rdfs:range rdf:resource="http://example.org/gamegraph#Plataforma"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/gamegraph#valoraA">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:label xml:lang="es">valora a</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Resena"/>
+        <rdfs:range rdf:resource="http://example.org/gamegraph#Videojuego"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/gamegraph#esSubgeneroDe">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:label xml:lang="es">es subgénero de</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Genero"/>
+        <rdfs:range rdf:resource="http://example.org/gamegraph#Genero"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/gamegraph#haDesarrollado">
+        <rdfs:label xml:lang="es">ha desarrollado</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Estudio"/>
+        <rdfs:range rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <owl:inverseOf rdf:resource="http://example.org/gamegraph#desarrolladoPor"/>
+    </owl:ObjectProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#titulo">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:label xml:lang="es">titulo</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#descripcion">
+        <rdfs:label xml:lang="es">descripcion</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#fechaLanzamientoOriginal">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:label xml:lang="es">fechaLanzamientoOriginal</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#clasificacionEdad">
+        <rdfs:label xml:lang="es">clasificacionEdad</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#modoJuego">
+        <rdfs:label xml:lang="es">modoJuego</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#nombre">
+        <rdfs:label xml:lang="es">nombre</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#pais">
+        <rdfs:label xml:lang="es">pais</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Estudio"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#anioFundacion">
+        <rdfs:label xml:lang="es">anioFundacion</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Estudio"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#sitioWeb">
+        <rdfs:label xml:lang="es">sitioWeb</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Estudio"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#fabricante">
+        <rdfs:label xml:lang="es">fabricante</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Plataforma"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#tipoPlataforma">
+        <rdfs:label xml:lang="es">tipoPlataforma</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Plataforma"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#generacion">
+        <rdfs:label xml:lang="es">generacion</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Plataforma"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#fecha">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:label xml:lang="es">fecha</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#region">
+        <rdfs:label xml:lang="es">region</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#puntuacion">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:label xml:lang="es">puntuacion</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Resena"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#fuente">
+        <rdfs:label xml:lang="es">fuente</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Resena"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/gamegraph#fechaResena">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:label xml:lang="es">fechaResena</rdfs:label>
+        <rdfs:domain rdf:resource="http://example.org/gamegraph#Resena"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#SupergiantGames">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Estudio"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Supergiant Games</gg:nombre>
+        <gg:pais rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Estados Unidos</gg:pais>
+        <gg:anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2009</gg:anioFundacion>
+        <gg:sitioWeb rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://www.supergiantgames.com</gg:sitioWeb>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#TeamCherry">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Estudio"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Team Cherry</gg:nombre>
+        <gg:pais rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Australia</gg:pais>
+        <gg:sitioWeb rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://www.teamcherry.com.au</gg:sitioWeb>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#NintendoEPD">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Estudio"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nintendo EPD</gg:nombre>
+        <gg:pais rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Japón</gg:pais>
+        <gg:anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</gg:anioFundacion>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Nintendo">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Estudio"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nintendo</gg:nombre>
+        <gg:pais rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Japón</gg:pais>
+        <gg:anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1889</gg:anioFundacion>
+        <gg:sitioWeb rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://www.nintendo.com</gg:sitioWeb>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#NintendoSwitch">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Plataforma"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nintendo Switch</gg:nombre>
+        <gg:fabricante rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nintendo</gg:fabricante>
+        <gg:tipoPlataforma rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consola híbrida</gg:tipoPlataforma>
+        <gg:generacion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Octava</gg:generacion>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#WiiU">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Plataforma"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wii U</gg:nombre>
+        <gg:fabricante rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nintendo</gg:fabricante>
+        <gg:tipoPlataforma rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consola de sobremesa</gg:tipoPlataforma>
+        <gg:generacion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Octava</gg:generacion>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#PlayStation5">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Plataforma"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PlayStation 5</gg:nombre>
+        <gg:fabricante rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sony Interactive Entertainment</gg:fabricante>
+        <gg:tipoPlataforma rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consola de sobremesa</gg:tipoPlataforma>
+        <gg:generacion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Novena</gg:generacion>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#PC">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Plataforma"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PC (Microsoft Windows)</gg:nombre>
+        <gg:fabricante rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Varios</gg:fabricante>
+        <gg:tipoPlataforma rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Computadora personal</gg:tipoPlataforma>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Accion">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Genero"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Acción</gg:nombre>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Aventura">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Genero"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aventura</gg:nombre>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#RPG">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Genero"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rol (RPG)</gg:nombre>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Plataformas">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Genero"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Plataformas</gg:nombre>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#RPGAccion">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Genero"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RPG de acción</gg:nombre>
+        <gg:esSubgeneroDe rdf:resource="http://example.org/gamegraph#RPG"/>
+        <gg:esSubgeneroDe rdf:resource="http://example.org/gamegraph#Accion"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Roguelike">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Genero"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Roguelike</gg:nombre>
+        <gg:esSubgeneroDe rdf:resource="http://example.org/gamegraph#Accion"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#AccionAventura">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Genero"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Acción-aventura</gg:nombre>
+        <gg:esSubgeneroDe rdf:resource="http://example.org/gamegraph#Accion"/>
+        <gg:esSubgeneroDe rdf:resource="http://example.org/gamegraph#Aventura"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Metroidvania">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Genero"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metroidvania</gg:nombre>
+        <gg:esSubgeneroDe rdf:resource="http://example.org/gamegraph#AccionAventura"/>
+        <gg:esSubgeneroDe rdf:resource="http://example.org/gamegraph#Plataformas"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#SagaZelda">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Franquicia"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Legend of Zelda</gg:nombre>
+        <gg:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Serie de acción-aventura de Nintendo iniciada en 1986.</gg:descripcion>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#SagaHollowKnight">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Franquicia"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hollow Knight</gg:nombre>
+        <gg:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Serie de metroidvanias de Team Cherry.</gg:descripcion>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#SagaHades">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Franquicia"/>
+        <gg:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hades</gg:nombre>
+        <gg:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Serie roguelike de Supergiant Games basada en la mitología griega.</gg:descripcion>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Hades">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <gg:titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hades</gg:titulo>
+        <gg:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Roguelike de acción en el que Zagreus intenta escapar del inframundo griego.</gg:descripcion>
+        <gg:fechaLanzamientoOriginal rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-09-17</gg:fechaLanzamientoOriginal>
+        <gg:clasificacionEdad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ESRB T</gg:clasificacionEdad>
+        <gg:modoJuego rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Un jugador</gg:modoJuego>
+        <gg:desarrolladoPor rdf:resource="http://example.org/gamegraph#SupergiantGames"/>
+        <gg:publicadoPor rdf:resource="http://example.org/gamegraph#SupergiantGames"/>
+        <gg:tieneGenero rdf:resource="http://example.org/gamegraph#Roguelike"/>
+        <gg:tieneGenero rdf:resource="http://example.org/gamegraph#RPGAccion"/>
+        <gg:perteneceAFranquicia rdf:resource="http://example.org/gamegraph#SagaHades"/>
+        <gg:tieneLanzamiento rdf:resource="http://example.org/gamegraph#Lanz_Hades_PC"/>
+        <gg:tieneLanzamiento rdf:resource="http://example.org/gamegraph#Lanz_Hades_NintendoSwitch"/>
+        <gg:tieneLanzamiento rdf:resource="http://example.org/gamegraph#Lanz_Hades_PlayStation5"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#HollowKnight">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <gg:titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hollow Knight</gg:titulo>
+        <gg:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metroidvania de exploración ambientado en el reino en ruinas de Hallownest.</gg:descripcion>
+        <gg:fechaLanzamientoOriginal rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-02-24</gg:fechaLanzamientoOriginal>
+        <gg:clasificacionEdad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ESRB E10+</gg:clasificacionEdad>
+        <gg:modoJuego rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Un jugador</gg:modoJuego>
+        <gg:desarrolladoPor rdf:resource="http://example.org/gamegraph#TeamCherry"/>
+        <gg:publicadoPor rdf:resource="http://example.org/gamegraph#TeamCherry"/>
+        <gg:tieneGenero rdf:resource="http://example.org/gamegraph#Metroidvania"/>
+        <gg:perteneceAFranquicia rdf:resource="http://example.org/gamegraph#SagaHollowKnight"/>
+        <gg:tieneLanzamiento rdf:resource="http://example.org/gamegraph#Lanz_HollowKnight_PC"/>
+        <gg:tieneLanzamiento rdf:resource="http://example.org/gamegraph#Lanz_HollowKnight_NintendoSwitch"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#ZeldaBreathOfTheWild">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <gg:titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Legend of Zelda: Breath of the Wild</gg:titulo>
+        <gg:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Acción-aventura de mundo abierto en el reino de Hyrule.</gg:descripcion>
+        <gg:fechaLanzamientoOriginal rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-03-03</gg:fechaLanzamientoOriginal>
+        <gg:clasificacionEdad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ESRB E10+</gg:clasificacionEdad>
+        <gg:modoJuego rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Un jugador</gg:modoJuego>
+        <gg:desarrolladoPor rdf:resource="http://example.org/gamegraph#NintendoEPD"/>
+        <gg:publicadoPor rdf:resource="http://example.org/gamegraph#Nintendo"/>
+        <gg:tieneGenero rdf:resource="http://example.org/gamegraph#AccionAventura"/>
+        <gg:perteneceAFranquicia rdf:resource="http://example.org/gamegraph#SagaZelda"/>
+        <gg:tieneLanzamiento rdf:resource="http://example.org/gamegraph#Lanz_ZeldaBreathOfTheWild_NintendoSwitch"/>
+        <gg:tieneLanzamiento rdf:resource="http://example.org/gamegraph#Lanz_ZeldaBreathOfTheWild_WiiU"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#ZeldaTearsOfTheKingdom">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Videojuego"/>
+        <gg:titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Legend of Zelda: Tears of the Kingdom</gg:titulo>
+        <gg:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Secuela directa de Breath of the Wild con islas flotantes y construcción de vehículos.</gg:descripcion>
+        <gg:fechaLanzamientoOriginal rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2023-05-12</gg:fechaLanzamientoOriginal>
+        <gg:clasificacionEdad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ESRB E10+</gg:clasificacionEdad>
+        <gg:modoJuego rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Un jugador</gg:modoJuego>
+        <gg:desarrolladoPor rdf:resource="http://example.org/gamegraph#NintendoEPD"/>
+        <gg:publicadoPor rdf:resource="http://example.org/gamegraph#Nintendo"/>
+        <gg:tieneGenero rdf:resource="http://example.org/gamegraph#AccionAventura"/>
+        <gg:perteneceAFranquicia rdf:resource="http://example.org/gamegraph#SagaZelda"/>
+        <gg:tieneLanzamiento rdf:resource="http://example.org/gamegraph#Lanz_ZeldaTearsOfTheKingdom_NintendoSwitch"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Lanz_Hades_PC">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <gg:fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-09-17</gg:fecha>
+        <gg:region rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global</gg:region>
+        <gg:enPlataforma rdf:resource="http://example.org/gamegraph#PC"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Lanz_Hades_NintendoSwitch">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <gg:fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-09-17</gg:fecha>
+        <gg:region rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global</gg:region>
+        <gg:enPlataforma rdf:resource="http://example.org/gamegraph#NintendoSwitch"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Lanz_Hades_PlayStation5">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <gg:fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-08-13</gg:fecha>
+        <gg:region rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global</gg:region>
+        <gg:enPlataforma rdf:resource="http://example.org/gamegraph#PlayStation5"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Lanz_HollowKnight_PC">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <gg:fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-02-24</gg:fecha>
+        <gg:region rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global</gg:region>
+        <gg:enPlataforma rdf:resource="http://example.org/gamegraph#PC"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Lanz_HollowKnight_NintendoSwitch">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <gg:fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-06-12</gg:fecha>
+        <gg:region rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global</gg:region>
+        <gg:enPlataforma rdf:resource="http://example.org/gamegraph#NintendoSwitch"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Lanz_ZeldaBreathOfTheWild_NintendoSwitch">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <gg:fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-03-03</gg:fecha>
+        <gg:region rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global</gg:region>
+        <gg:enPlataforma rdf:resource="http://example.org/gamegraph#NintendoSwitch"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Lanz_ZeldaBreathOfTheWild_WiiU">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <gg:fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-03-03</gg:fecha>
+        <gg:region rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global</gg:region>
+        <gg:enPlataforma rdf:resource="http://example.org/gamegraph#WiiU"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Lanz_ZeldaTearsOfTheKingdom_NintendoSwitch">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Lanzamiento"/>
+        <gg:fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2023-05-12</gg:fecha>
+        <gg:region rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global</gg:region>
+        <gg:enPlataforma rdf:resource="http://example.org/gamegraph#NintendoSwitch"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Resena_Hades">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Resena"/>
+        <gg:valoraA rdf:resource="http://example.org/gamegraph#Hades"/>
+        <gg:puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">93</gg:puntuacion>
+        <gg:fuente rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metacritic (crítica)</gg:fuente>
+        <gg:fechaResena rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</gg:fechaResena>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Resena_HollowKnight">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Resena"/>
+        <gg:valoraA rdf:resource="http://example.org/gamegraph#HollowKnight"/>
+        <gg:puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">87</gg:puntuacion>
+        <gg:fuente rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metacritic (crítica)</gg:fuente>
+        <gg:fechaResena rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</gg:fechaResena>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Resena_ZeldaBOTW">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Resena"/>
+        <gg:valoraA rdf:resource="http://example.org/gamegraph#ZeldaBreathOfTheWild"/>
+        <gg:puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">97</gg:puntuacion>
+        <gg:fuente rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metacritic (crítica)</gg:fuente>
+        <gg:fechaResena rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</gg:fechaResena>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/gamegraph#Resena_ZeldaTOTK">
+        <rdf:type rdf:resource="http://example.org/gamegraph#Resena"/>
+        <gg:valoraA rdf:resource="http://example.org/gamegraph#ZeldaTearsOfTheKingdom"/>
+        <gg:puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">96</gg:puntuacion>
+        <gg:fuente rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metacritic (crítica)</gg:fuente>
+        <gg:fechaResena rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</gg:fechaResena>
+    </owl:NamedIndividual>
+
+</rdf:RDF>

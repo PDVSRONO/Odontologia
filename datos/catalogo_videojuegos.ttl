@@ -1,0 +1,422 @@
+# Catálogo semántico de videojuegos - ontología + datos RDF en Turtle
+# Avance semana 14 - Web Semántica y Ontologías - Universidad La Salle
+
+@prefix gg: <http://example.org/gamegraph#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <http://example.org/gamegraph> .
+
+#======================================================================
+#  Ontología
+#======================================================================
+<http://example.org/gamegraph> a owl:Ontology ;
+    rdfs:label "Ontología del Catálogo semántico de videojuegos"@es ;
+    rdfs:comment "Primera representación semántica del proyecto: videojuegos, estudios, géneros, plataformas, franquicias, lanzamientos y reseñas."@es ;
+    dcterms:creator "Abimael Frontado Fajardo" , "Frederick Mares Graos" , "Piero Delgado Chipana" ;
+    owl:versionInfo "0.1 - avance semana 14" .
+
+#======================================================================
+#  Clases
+#======================================================================
+gg:Videojuego a owl:Class ;
+    rdfs:label "Videojuego"@es ;
+    rdfs:comment "Título individual del catálogo."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gg:desarrolladoPor ;
+        owl:someValuesFrom gg:Estudio ] , [ a owl:Restriction ;
+        owl:onProperty gg:tieneGenero ;
+        owl:someValuesFrom gg:Genero ] .
+
+gg:Estudio a owl:Class ;
+    rdfs:label "Estudio"@es ;
+    rdfs:comment "Empresa que desarrolla y/o publica videojuegos."@es .
+
+gg:Genero a owl:Class ;
+    rdfs:label "Género"@es ;
+    rdfs:comment "Categoría de juego; los géneros forman una jerarquía mediante esSubgeneroDe."@es .
+
+gg:Plataforma a owl:Class ;
+    rdfs:label "Plataforma"@es ;
+    rdfs:comment "Sistema en el que se juega (consola, PC, móvil)."@es .
+
+gg:Franquicia a owl:Class ;
+    rdfs:label "Franquicia"@es ;
+    rdfs:comment "Saga o serie que agrupa varios videojuegos."@es .
+
+gg:Lanzamiento a owl:Class ;
+    rdfs:label "Lanzamiento"@es ;
+    rdfs:comment "Evento de salida de un videojuego en una plataforma, con fecha y región."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gg:enPlataforma ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass gg:Plataforma ] .
+
+gg:Resena a owl:Class ;
+    rdfs:label "Reseña"@es ;
+    rdfs:comment "Valoración de un videojuego con puntuación y fuente."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gg:valoraA ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass gg:Videojuego ] .
+
+#======================================================================
+#  Axiomas de disjunción
+#======================================================================
+[] a owl:AllDisjointClasses ;
+    owl:members ( gg:Videojuego gg:Estudio gg:Genero gg:Plataforma gg:Franquicia gg:Lanzamiento gg:Resena ) .
+
+#======================================================================
+#  Propiedades de objeto
+#======================================================================
+gg:desarrolladoPor a owl:ObjectProperty ;
+    rdfs:label "desarrollado por"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Estudio .
+
+gg:publicadoPor a owl:ObjectProperty ;
+    rdfs:label "publicado por"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Estudio .
+
+gg:tieneGenero a owl:ObjectProperty ;
+    rdfs:label "tiene género"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Genero .
+
+gg:perteneceAFranquicia a owl:ObjectProperty ;
+    rdfs:label "pertenece a franquicia"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Franquicia .
+
+gg:tieneLanzamiento a owl:ObjectProperty ;
+    rdfs:label "tiene lanzamiento"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Lanzamiento .
+
+gg:enPlataforma a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "en plataforma"@es ;
+    rdfs:domain gg:Lanzamiento ;
+    rdfs:range gg:Plataforma .
+
+gg:valoraA a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "valora a"@es ;
+    rdfs:domain gg:Resena ;
+    rdfs:range gg:Videojuego .
+
+gg:esSubgeneroDe a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "es subgénero de"@es ;
+    rdfs:domain gg:Genero ;
+    rdfs:range gg:Genero .
+
+gg:haDesarrollado a owl:ObjectProperty ;
+    rdfs:label "ha desarrollado"@es ;
+    rdfs:domain gg:Estudio ;
+    rdfs:range gg:Videojuego ;
+    owl:inverseOf gg:desarrolladoPor .
+
+#======================================================================
+#  Propiedades de datos
+#======================================================================
+gg:titulo a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "titulo"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range xsd:string .
+
+gg:descripcion a owl:DatatypeProperty ;
+    rdfs:label "descripcion"@es ;
+    rdfs:range xsd:string .
+
+gg:fechaLanzamientoOriginal a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "fechaLanzamientoOriginal"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range xsd:date .
+
+gg:clasificacionEdad a owl:DatatypeProperty ;
+    rdfs:label "clasificacionEdad"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range xsd:string .
+
+gg:modoJuego a owl:DatatypeProperty ;
+    rdfs:label "modoJuego"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range xsd:string .
+
+gg:nombre a owl:DatatypeProperty ;
+    rdfs:label "nombre"@es ;
+    rdfs:range xsd:string .
+
+gg:pais a owl:DatatypeProperty ;
+    rdfs:label "pais"@es ;
+    rdfs:domain gg:Estudio ;
+    rdfs:range xsd:string .
+
+gg:anioFundacion a owl:DatatypeProperty ;
+    rdfs:label "anioFundacion"@es ;
+    rdfs:domain gg:Estudio ;
+    rdfs:range xsd:integer .
+
+gg:sitioWeb a owl:DatatypeProperty ;
+    rdfs:label "sitioWeb"@es ;
+    rdfs:domain gg:Estudio ;
+    rdfs:range xsd:anyURI .
+
+gg:fabricante a owl:DatatypeProperty ;
+    rdfs:label "fabricante"@es ;
+    rdfs:domain gg:Plataforma ;
+    rdfs:range xsd:string .
+
+gg:tipoPlataforma a owl:DatatypeProperty ;
+    rdfs:label "tipoPlataforma"@es ;
+    rdfs:domain gg:Plataforma ;
+    rdfs:range xsd:string .
+
+gg:generacion a owl:DatatypeProperty ;
+    rdfs:label "generacion"@es ;
+    rdfs:domain gg:Plataforma ;
+    rdfs:range xsd:string .
+
+gg:fecha a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "fecha"@es ;
+    rdfs:domain gg:Lanzamiento ;
+    rdfs:range xsd:date .
+
+gg:region a owl:DatatypeProperty ;
+    rdfs:label "region"@es ;
+    rdfs:domain gg:Lanzamiento ;
+    rdfs:range xsd:string .
+
+gg:puntuacion a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "puntuacion"@es ;
+    rdfs:domain gg:Resena ;
+    rdfs:range xsd:integer .
+
+gg:fuente a owl:DatatypeProperty ;
+    rdfs:label "fuente"@es ;
+    rdfs:domain gg:Resena ;
+    rdfs:range xsd:string .
+
+gg:fechaResena a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "fechaResena"@es ;
+    rdfs:domain gg:Resena ;
+    rdfs:range xsd:date .
+
+#======================================================================
+#  Individuos: Estudio
+#======================================================================
+gg:SupergiantGames a owl:NamedIndividual , gg:Estudio ;
+    gg:nombre "Supergiant Games" ;
+    gg:pais "Estados Unidos" ;
+    gg:anioFundacion 2009 ;
+    gg:sitioWeb "https://www.supergiantgames.com"^^xsd:anyURI .
+
+gg:TeamCherry a owl:NamedIndividual , gg:Estudio ;
+    gg:nombre "Team Cherry" ;
+    gg:pais "Australia" ;
+    gg:sitioWeb "https://www.teamcherry.com.au"^^xsd:anyURI .
+
+gg:NintendoEPD a owl:NamedIndividual , gg:Estudio ;
+    gg:nombre "Nintendo EPD" ;
+    gg:pais "Japón" ;
+    gg:anioFundacion 2015 .
+
+gg:Nintendo a owl:NamedIndividual , gg:Estudio ;
+    gg:nombre "Nintendo" ;
+    gg:pais "Japón" ;
+    gg:anioFundacion 1889 ;
+    gg:sitioWeb "https://www.nintendo.com"^^xsd:anyURI .
+
+#======================================================================
+#  Individuos: Plataforma
+#======================================================================
+gg:NintendoSwitch a owl:NamedIndividual , gg:Plataforma ;
+    gg:nombre "Nintendo Switch" ;
+    gg:fabricante "Nintendo" ;
+    gg:tipoPlataforma "Consola híbrida" ;
+    gg:generacion "Octava" .
+
+gg:WiiU a owl:NamedIndividual , gg:Plataforma ;
+    gg:nombre "Wii U" ;
+    gg:fabricante "Nintendo" ;
+    gg:tipoPlataforma "Consola de sobremesa" ;
+    gg:generacion "Octava" .
+
+gg:PlayStation5 a owl:NamedIndividual , gg:Plataforma ;
+    gg:nombre "PlayStation 5" ;
+    gg:fabricante "Sony Interactive Entertainment" ;
+    gg:tipoPlataforma "Consola de sobremesa" ;
+    gg:generacion "Novena" .
+
+gg:PC a owl:NamedIndividual , gg:Plataforma ;
+    gg:nombre "PC (Microsoft Windows)" ;
+    gg:fabricante "Varios" ;
+    gg:tipoPlataforma "Computadora personal" .
+
+#======================================================================
+#  Individuos: Genero
+#======================================================================
+gg:Accion a owl:NamedIndividual , gg:Genero ;
+    gg:nombre "Acción" .
+
+gg:Aventura a owl:NamedIndividual , gg:Genero ;
+    gg:nombre "Aventura" .
+
+gg:RPG a owl:NamedIndividual , gg:Genero ;
+    gg:nombre "Rol (RPG)" .
+
+gg:Plataformas a owl:NamedIndividual , gg:Genero ;
+    gg:nombre "Plataformas" .
+
+gg:RPGAccion a owl:NamedIndividual , gg:Genero ;
+    gg:nombre "RPG de acción" ;
+    gg:esSubgeneroDe gg:RPG , gg:Accion .
+
+gg:Roguelike a owl:NamedIndividual , gg:Genero ;
+    gg:nombre "Roguelike" ;
+    gg:esSubgeneroDe gg:Accion .
+
+gg:AccionAventura a owl:NamedIndividual , gg:Genero ;
+    gg:nombre "Acción-aventura" ;
+    gg:esSubgeneroDe gg:Accion , gg:Aventura .
+
+gg:Metroidvania a owl:NamedIndividual , gg:Genero ;
+    gg:nombre "Metroidvania" ;
+    gg:esSubgeneroDe gg:AccionAventura , gg:Plataformas .
+
+#======================================================================
+#  Individuos: Franquicia
+#======================================================================
+gg:SagaZelda a owl:NamedIndividual , gg:Franquicia ;
+    gg:nombre "The Legend of Zelda" ;
+    gg:descripcion "Serie de acción-aventura de Nintendo iniciada en 1986." .
+
+gg:SagaHollowKnight a owl:NamedIndividual , gg:Franquicia ;
+    gg:nombre "Hollow Knight" ;
+    gg:descripcion "Serie de metroidvanias de Team Cherry." .
+
+gg:SagaHades a owl:NamedIndividual , gg:Franquicia ;
+    gg:nombre "Hades" ;
+    gg:descripcion "Serie roguelike de Supergiant Games basada en la mitología griega." .
+
+#======================================================================
+#  Individuos: Videojuego
+#======================================================================
+gg:Hades a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Hades" ;
+    gg:descripcion "Roguelike de acción en el que Zagreus intenta escapar del inframundo griego." ;
+    gg:fechaLanzamientoOriginal "2020-09-17"^^xsd:date ;
+    gg:clasificacionEdad "ESRB T" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:SupergiantGames ;
+    gg:publicadoPor gg:SupergiantGames ;
+    gg:tieneGenero gg:Roguelike , gg:RPGAccion ;
+    gg:perteneceAFranquicia gg:SagaHades ;
+    gg:tieneLanzamiento gg:Lanz_Hades_PC , gg:Lanz_Hades_NintendoSwitch , gg:Lanz_Hades_PlayStation5 .
+
+gg:HollowKnight a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Hollow Knight" ;
+    gg:descripcion "Metroidvania de exploración ambientado en el reino en ruinas de Hallownest." ;
+    gg:fechaLanzamientoOriginal "2017-02-24"^^xsd:date ;
+    gg:clasificacionEdad "ESRB E10+" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:TeamCherry ;
+    gg:publicadoPor gg:TeamCherry ;
+    gg:tieneGenero gg:Metroidvania ;
+    gg:perteneceAFranquicia gg:SagaHollowKnight ;
+    gg:tieneLanzamiento gg:Lanz_HollowKnight_PC , gg:Lanz_HollowKnight_NintendoSwitch .
+
+gg:ZeldaBreathOfTheWild a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "The Legend of Zelda: Breath of the Wild" ;
+    gg:descripcion "Acción-aventura de mundo abierto en el reino de Hyrule." ;
+    gg:fechaLanzamientoOriginal "2017-03-03"^^xsd:date ;
+    gg:clasificacionEdad "ESRB E10+" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:NintendoEPD ;
+    gg:publicadoPor gg:Nintendo ;
+    gg:tieneGenero gg:AccionAventura ;
+    gg:perteneceAFranquicia gg:SagaZelda ;
+    gg:tieneLanzamiento gg:Lanz_ZeldaBreathOfTheWild_NintendoSwitch , gg:Lanz_ZeldaBreathOfTheWild_WiiU .
+
+gg:ZeldaTearsOfTheKingdom a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "The Legend of Zelda: Tears of the Kingdom" ;
+    gg:descripcion "Secuela directa de Breath of the Wild con islas flotantes y construcción de vehículos." ;
+    gg:fechaLanzamientoOriginal "2023-05-12"^^xsd:date ;
+    gg:clasificacionEdad "ESRB E10+" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:NintendoEPD ;
+    gg:publicadoPor gg:Nintendo ;
+    gg:tieneGenero gg:AccionAventura ;
+    gg:perteneceAFranquicia gg:SagaZelda ;
+    gg:tieneLanzamiento gg:Lanz_ZeldaTearsOfTheKingdom_NintendoSwitch .
+
+#======================================================================
+#  Individuos: Lanzamiento
+#======================================================================
+gg:Lanz_Hades_PC a owl:NamedIndividual , gg:Lanzamiento ;
+    gg:fecha "2020-09-17"^^xsd:date ;
+    gg:region "Global" ;
+    gg:enPlataforma gg:PC .
+
+gg:Lanz_Hades_NintendoSwitch a owl:NamedIndividual , gg:Lanzamiento ;
+    gg:fecha "2020-09-17"^^xsd:date ;
+    gg:region "Global" ;
+    gg:enPlataforma gg:NintendoSwitch .
+
+gg:Lanz_Hades_PlayStation5 a owl:NamedIndividual , gg:Lanzamiento ;
+    gg:fecha "2021-08-13"^^xsd:date ;
+    gg:region "Global" ;
+    gg:enPlataforma gg:PlayStation5 .
+
+gg:Lanz_HollowKnight_PC a owl:NamedIndividual , gg:Lanzamiento ;
+    gg:fecha "2017-02-24"^^xsd:date ;
+    gg:region "Global" ;
+    gg:enPlataforma gg:PC .
+
+gg:Lanz_HollowKnight_NintendoSwitch a owl:NamedIndividual , gg:Lanzamiento ;
+    gg:fecha "2018-06-12"^^xsd:date ;
+    gg:region "Global" ;
+    gg:enPlataforma gg:NintendoSwitch .
+
+gg:Lanz_ZeldaBreathOfTheWild_NintendoSwitch a owl:NamedIndividual , gg:Lanzamiento ;
+    gg:fecha "2017-03-03"^^xsd:date ;
+    gg:region "Global" ;
+    gg:enPlataforma gg:NintendoSwitch .
+
+gg:Lanz_ZeldaBreathOfTheWild_WiiU a owl:NamedIndividual , gg:Lanzamiento ;
+    gg:fecha "2017-03-03"^^xsd:date ;
+    gg:region "Global" ;
+    gg:enPlataforma gg:WiiU .
+
+gg:Lanz_ZeldaTearsOfTheKingdom_NintendoSwitch a owl:NamedIndividual , gg:Lanzamiento ;
+    gg:fecha "2023-05-12"^^xsd:date ;
+    gg:region "Global" ;
+    gg:enPlataforma gg:NintendoSwitch .
+
+#======================================================================
+#  Individuos: Resena
+#======================================================================
+gg:Resena_Hades a owl:NamedIndividual , gg:Resena ;
+    gg:valoraA gg:Hades ;
+    gg:puntuacion 93 ;
+    gg:fuente "Metacritic (crítica)" ;
+    gg:fechaResena "2026-11-29"^^xsd:date .
+
+gg:Resena_HollowKnight a owl:NamedIndividual , gg:Resena ;
+    gg:valoraA gg:HollowKnight ;
+    gg:puntuacion 87 ;
+    gg:fuente "Metacritic (crítica)" ;
+    gg:fechaResena "2026-11-29"^^xsd:date .
+
+gg:Resena_ZeldaBOTW a owl:NamedIndividual , gg:Resena ;
+    gg:valoraA gg:ZeldaBreathOfTheWild ;
+    gg:puntuacion 97 ;
+    gg:fuente "Metacritic (crítica)" ;
+    gg:fechaResena "2026-11-29"^^xsd:date .
+
+gg:Resena_ZeldaTOTK a owl:NamedIndividual , gg:Resena ;
+    gg:valoraA gg:ZeldaTearsOfTheKingdom ;
+    gg:puntuacion 96 ;
+    gg:fuente "Metacritic (crítica)" ;
+    gg:fechaResena "2026-11-29"^^xsd:date .

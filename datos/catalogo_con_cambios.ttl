@@ -1,0 +1,503 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gg: <http://example.org/gamegraph#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/gamegraph> a owl:Ontology ;
+    rdfs:label "Ontología del Catálogo semántico de videojuegos"@es ;
+    dcterms:creator "Abimael Frontado Fajardo",
+        "Frederick Mares Graos",
+        "Piero Delgado Chipana" ;
+    rdfs:comment "Primera representación semántica del proyecto: videojuegos, estudios, géneros, plataformas, franquicias, lanzamientos y reseñas."@es ;
+    owl:versionInfo "0.1 - avance semana 14" .
+
+gg:Resena_Hades a gg:Resena,
+        owl:NamedIndividual ;
+    gg:fechaResena "2026-11-29"^^xsd:date ;
+    gg:fuente "Metacritic (crítica)" ;
+    gg:puntuacion 93 ;
+    gg:valoraA gg:Hades .
+
+gg:Resena_Hades_Usuarios a gg:Resena,
+        owl:NamedIndividual ;
+    gg:fuente "Usuarios (dato de prueba)" ;
+    gg:puntuacion 90 ;
+    gg:valoraA gg:Hades .
+
+gg:Resena_HollowKnight a gg:Resena,
+        owl:NamedIndividual ;
+    gg:fechaResena "2026-11-29"^^xsd:date ;
+    gg:fuente "Metacritic (crítica)" ;
+    gg:puntuacion 87 ;
+    gg:valoraA gg:HollowKnight .
+
+gg:Resena_ZeldaBOTW a gg:Resena,
+        owl:NamedIndividual ;
+    gg:fechaResena "2026-11-29"^^xsd:date ;
+    gg:fuente "Metacritic (crítica)" ;
+    gg:puntuacion 97 ;
+    gg:valoraA gg:ZeldaBreathOfTheWild .
+
+gg:Resena_ZeldaTOTK a gg:Resena,
+        owl:NamedIndividual ;
+    gg:fechaResena "2026-11-29"^^xsd:date ;
+    gg:fuente "Metacritic (crítica)" ;
+    gg:puntuacion 96 ;
+    gg:valoraA gg:ZeldaTearsOfTheKingdom .
+
+gg:anioFundacion a owl:DatatypeProperty ;
+    rdfs:label "anioFundacion"@es ;
+    rdfs:domain gg:Estudio ;
+    rdfs:range xsd:integer .
+
+gg:clasificacionEdad a owl:DatatypeProperty ;
+    rdfs:label "clasificacionEdad"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range xsd:string .
+
+gg:descripcion a owl:DatatypeProperty ;
+    rdfs:label "descripcion"@es ;
+    rdfs:range xsd:string .
+
+gg:esSubgeneroDe a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "es subgénero de"@es ;
+    rdfs:domain gg:Genero ;
+    rdfs:range gg:Genero .
+
+gg:fabricante a owl:DatatypeProperty ;
+    rdfs:label "fabricante"@es ;
+    rdfs:domain gg:Plataforma ;
+    rdfs:range xsd:string .
+
+gg:fecha a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "fecha"@es ;
+    rdfs:domain gg:Lanzamiento ;
+    rdfs:range xsd:date .
+
+gg:fechaLanzamientoOriginal a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "fechaLanzamientoOriginal"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf schema:datePublished .
+
+gg:fechaResena a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "fechaResena"@es ;
+    rdfs:domain gg:Resena ;
+    rdfs:range xsd:date .
+
+gg:fuente a owl:DatatypeProperty ;
+    rdfs:label "fuente"@es ;
+    rdfs:domain gg:Resena ;
+    rdfs:range xsd:string .
+
+gg:generacion a owl:DatatypeProperty ;
+    rdfs:label "generacion"@es ;
+    rdfs:domain gg:Plataforma ;
+    rdfs:range xsd:string .
+
+gg:haDesarrollado a owl:ObjectProperty ;
+    rdfs:label "ha desarrollado"@es ;
+    rdfs:domain gg:Estudio ;
+    rdfs:range gg:Videojuego ;
+    owl:inverseOf gg:desarrolladoPor .
+
+gg:modoJuego a owl:DatatypeProperty ;
+    rdfs:label "modoJuego"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range xsd:string .
+
+gg:nombre a owl:DatatypeProperty ;
+    rdfs:label "nombre"@es ;
+    rdfs:range xsd:string .
+
+gg:pais a owl:DatatypeProperty ;
+    rdfs:label "pais"@es ;
+    rdfs:domain gg:Estudio ;
+    rdfs:range xsd:string .
+
+gg:perteneceAFranquicia a owl:ObjectProperty ;
+    rdfs:label "pertenece a franquicia"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Franquicia .
+
+gg:publicadoPor a owl:ObjectProperty ;
+    rdfs:label "publicado por"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Estudio ;
+    rdfs:subPropertyOf wdt:P123 .
+
+gg:puntuacion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "puntuacion"@es ;
+    rdfs:domain gg:Resena ;
+    rdfs:range xsd:integer .
+
+gg:region a owl:DatatypeProperty ;
+    rdfs:label "region"@es ;
+    rdfs:domain gg:Lanzamiento ;
+    rdfs:range xsd:string .
+
+gg:sitioWeb a owl:DatatypeProperty ;
+    rdfs:label "sitioWeb"@es ;
+    rdfs:domain gg:Estudio ;
+    rdfs:range xsd:anyURI .
+
+gg:tieneLanzamiento a owl:ObjectProperty ;
+    rdfs:label "tiene lanzamiento"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Lanzamiento .
+
+gg:tipoPlataforma a owl:DatatypeProperty ;
+    rdfs:label "tipoPlataforma"@es ;
+    rdfs:domain gg:Plataforma ;
+    rdfs:range xsd:string .
+
+gg:titulo a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "titulo"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+gg:Aventura a gg:Genero,
+        owl:NamedIndividual ;
+    gg:nombre "Aventura" .
+
+gg:Lanz_Hades_NintendoSwitch a gg:Lanzamiento,
+        owl:NamedIndividual ;
+    gg:enPlataforma gg:NintendoSwitch ;
+    gg:fecha "2020-09-17"^^xsd:date ;
+    gg:region "Global" .
+
+gg:Lanz_Hades_PC a gg:Lanzamiento,
+        owl:NamedIndividual ;
+    gg:enPlataforma gg:PC ;
+    gg:fecha "2020-09-17"^^xsd:date ;
+    gg:region "Global" .
+
+gg:Lanz_Hades_PlayStation5 a gg:Lanzamiento,
+        owl:NamedIndividual ;
+    gg:enPlataforma gg:PlayStation5 ;
+    gg:fecha "2021-08-13"^^xsd:date ;
+    gg:region "Global" .
+
+gg:Lanz_HollowKnight_NintendoSwitch a gg:Lanzamiento,
+        owl:NamedIndividual ;
+    gg:enPlataforma gg:NintendoSwitch ;
+    gg:fecha "2018-06-12"^^xsd:date ;
+    gg:region "Global" .
+
+gg:Lanz_HollowKnight_PC a gg:Lanzamiento,
+        owl:NamedIndividual ;
+    gg:enPlataforma gg:PC ;
+    gg:fecha "2017-02-24"^^xsd:date ;
+    gg:region "Global" .
+
+gg:Lanz_ZeldaBreathOfTheWild_NintendoSwitch a gg:Lanzamiento,
+        owl:NamedIndividual ;
+    gg:enPlataforma gg:NintendoSwitch ;
+    gg:fecha "2017-03-03"^^xsd:date ;
+    gg:region "Global" .
+
+gg:Lanz_ZeldaBreathOfTheWild_WiiU a gg:Lanzamiento,
+        owl:NamedIndividual ;
+    gg:enPlataforma gg:WiiU ;
+    gg:fecha "2017-03-03"^^xsd:date ;
+    gg:region "Global" .
+
+gg:Lanz_ZeldaTearsOfTheKingdom_NintendoSwitch a gg:Lanzamiento,
+        owl:NamedIndividual ;
+    gg:enPlataforma gg:NintendoSwitch ;
+    gg:fecha "2023-05-12"^^xsd:date ;
+    gg:region "Global" .
+
+gg:Metroidvania a gg:Genero,
+        owl:NamedIndividual ;
+    gg:esSubgeneroDe gg:AccionAventura,
+        gg:Plataformas ;
+    gg:nombre "Metroidvania" .
+
+gg:Plataformas a gg:Genero,
+        owl:NamedIndividual ;
+    gg:nombre "Plataformas" .
+
+gg:PlayStation5 a gg:Plataforma,
+        owl:NamedIndividual ;
+    gg:fabricante "Sony Interactive Entertainment" ;
+    gg:generacion "Novena" ;
+    gg:nombre "PlayStation 5" ;
+    gg:tipoPlataforma "Consola de sobremesa" .
+
+gg:RPG a gg:Genero,
+        owl:NamedIndividual ;
+    gg:nombre "Rol (RPG)" .
+
+gg:RPGAccion a gg:Genero,
+        owl:NamedIndividual ;
+    gg:esSubgeneroDe gg:Accion,
+        gg:RPG ;
+    gg:nombre "RPG de acción" .
+
+gg:Roguelike a gg:Genero,
+        owl:NamedIndividual ;
+    gg:esSubgeneroDe gg:Accion ;
+    gg:nombre "Roguelike" .
+
+gg:SagaHades a gg:Franquicia,
+        owl:NamedIndividual ;
+    gg:descripcion "Serie roguelike de Supergiant Games basada en la mitología griega." ;
+    gg:nombre "Hades" .
+
+gg:SagaHollowKnight a gg:Franquicia,
+        owl:NamedIndividual ;
+    gg:descripcion "Serie de metroidvanias de Team Cherry." ;
+    gg:nombre "Hollow Knight" .
+
+gg:WiiU a gg:Plataforma,
+        owl:NamedIndividual ;
+    gg:fabricante "Nintendo" ;
+    gg:generacion "Octava" ;
+    gg:nombre "Wii U" ;
+    gg:tipoPlataforma "Consola de sobremesa" .
+
+gg:ZeldaTearsOfTheKingdom a gg:Videojuego,
+        owl:NamedIndividual ;
+    gg:clasificacionEdad "ESRB E10+" ;
+    gg:desarrolladoPor gg:NintendoEPD ;
+    gg:descripcion "Secuela directa de Breath of the Wild con islas flotantes y construcción de vehículos." ;
+    gg:fechaLanzamientoOriginal "2023-05-12"^^xsd:date ;
+    gg:modoJuego "Un jugador" ;
+    gg:perteneceAFranquicia gg:SagaZelda ;
+    gg:publicadoPor gg:Nintendo ;
+    gg:tieneGenero gg:AccionAventura ;
+    gg:tieneLanzamiento gg:Lanz_ZeldaTearsOfTheKingdom_NintendoSwitch ;
+    gg:titulo "The Legend of Zelda: Tears of the Kingdom" .
+
+gg:enPlataforma a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "en plataforma"@es ;
+    rdfs:domain gg:Lanzamiento ;
+    rdfs:range gg:Plataforma .
+
+gg:tieneGenero a owl:ObjectProperty ;
+    rdfs:label "tiene género"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Genero ;
+    rdfs:subPropertyOf wdt:P136 .
+
+gg:valoraA a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "valora a"@es ;
+    rdfs:domain gg:Resena ;
+    rdfs:range gg:Videojuego ;
+    rdfs:subPropertyOf schema:itemReviewed .
+
+gg:HollowKnight a gg:Videojuego,
+        owl:NamedIndividual ;
+    gg:clasificacionEdad "ESRB E10+" ;
+    gg:desarrolladoPor gg:TeamCherry ;
+    gg:descripcion "Metroidvania de exploración ambientado en el reino en ruinas de Hallownest." ;
+    gg:fechaLanzamientoOriginal "2017-02-24"^^xsd:date ;
+    gg:modoJuego "Un jugador" ;
+    gg:perteneceAFranquicia gg:SagaHollowKnight ;
+    gg:publicadoPor gg:TeamCherry ;
+    gg:tieneGenero gg:Metroidvania ;
+    gg:tieneLanzamiento gg:Lanz_HollowKnight_NintendoSwitch,
+        gg:Lanz_HollowKnight_PC ;
+    gg:titulo "Hollow Knight" ;
+    owl:sameAs wd:Q29300592 .
+
+gg:Nintendo a gg:Estudio,
+        owl:NamedIndividual ;
+    gg:anioFundacion 1889 ;
+    gg:nombre "Nintendo" ;
+    gg:pais "Japón" ;
+    gg:sitioWeb "https://www.nintendo.com"^^xsd:anyURI .
+
+gg:NintendoEPD a gg:Estudio,
+        owl:NamedIndividual ;
+    gg:anioFundacion 2015 ;
+    gg:nombre "Nintendo EPD" ;
+    gg:pais "Japón" .
+
+gg:PC a gg:Plataforma,
+        owl:NamedIndividual ;
+    gg:fabricante "Varios" ;
+    gg:nombre "PC (Microsoft Windows)" ;
+    gg:tipoPlataforma "Computadora personal" .
+
+gg:SagaZelda a gg:Franquicia,
+        owl:NamedIndividual ;
+    gg:descripcion "Serie de acción-aventura de Nintendo iniciada en 1986." ;
+    gg:nombre "The Legend of Zelda" .
+
+gg:TeamCherry a gg:Estudio,
+        owl:NamedIndividual ;
+    gg:nombre "Team Cherry" ;
+    gg:pais "Australia" ;
+    gg:sitioWeb "https://www.teamcherry.com.au"^^xsd:anyURI .
+
+gg:ZeldaBreathOfTheWild a gg:Videojuego,
+        owl:NamedIndividual ;
+    gg:clasificacionEdad "ESRB E10+" ;
+    gg:desarrolladoPor gg:NintendoEPD ;
+    gg:descripcion "Acción-aventura de mundo abierto en el reino de Hyrule." ;
+    gg:fechaLanzamientoOriginal "2017-03-03"^^xsd:date ;
+    gg:modoJuego "Un jugador" ;
+    gg:perteneceAFranquicia gg:SagaZelda ;
+    gg:publicadoPor gg:Nintendo ;
+    gg:tieneGenero gg:AccionAventura ;
+    gg:tieneLanzamiento gg:Lanz_ZeldaBreathOfTheWild_NintendoSwitch,
+        gg:Lanz_ZeldaBreathOfTheWild_WiiU ;
+    gg:titulo "The Legend of Zelda: Breath of the Wild" ;
+    owl:sameAs wd:Q17185964 .
+
+gg:desarrolladoPor a owl:ObjectProperty ;
+    rdfs:label "desarrollado por"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range gg:Estudio ;
+    rdfs:subPropertyOf wdt:P178 .
+
+gg:Accion a gg:Genero,
+        owl:NamedIndividual ;
+    gg:nombre "Acción" .
+
+gg:AccionAventura a gg:Genero,
+        owl:NamedIndividual ;
+    gg:esSubgeneroDe gg:Accion,
+        gg:Aventura ;
+    gg:nombre "Acción-aventura" .
+
+gg:Hades a gg:Videojuego,
+        owl:NamedIndividual ;
+    gg:clasificacionEdad "ESRB T" ;
+    gg:desarrolladoPor gg:SupergiantGames ;
+    gg:descripcion "Roguelike de acción en el que Zagreus intenta escapar del inframundo griego." ;
+    gg:fechaLanzamientoOriginal "2020-09-17"^^xsd:date ;
+    gg:modoJuego "Un jugador (sin multijugador)" ;
+    gg:perteneceAFranquicia gg:SagaHades ;
+    gg:publicadoPor gg:SupergiantGames ;
+    gg:tieneGenero gg:RPGAccion,
+        gg:Roguelike ;
+    gg:tieneLanzamiento gg:Lanz_Hades_NintendoSwitch,
+        gg:Lanz_Hades_PC,
+        gg:Lanz_Hades_PlayStation5 ;
+    gg:titulo "Hades" ;
+    owl:sameAs wd:Q59756366 .
+
+gg:SupergiantGames a gg:Estudio,
+        owl:NamedIndividual ;
+    gg:anioFundacion 2009 ;
+    gg:nombre "Supergiant Games" ;
+    gg:pais "Estados Unidos" ;
+    gg:sitioWeb "https://www.supergiantgames.com"^^xsd:anyURI ;
+    owl:sameAs wd:Q7643396 .
+
+gg:NintendoSwitch a gg:Plataforma,
+        owl:NamedIndividual ;
+    gg:fabricante "Nintendo" ;
+    gg:generacion "Octava" ;
+    gg:nombre "Nintendo Switch" ;
+    gg:tipoPlataforma "Consola híbrida" ;
+    owl:sameAs wd:Q19610114 .
+
+gg:Franquicia a owl:Class ;
+    rdfs:label "Franquicia"@es ;
+    rdfs:comment "Saga o serie que agrupa varios videojuegos."@es ;
+    owl:equivalentClass schema:VideoGameSeries .
+
+gg:Plataforma a owl:Class ;
+    rdfs:label "Plataforma"@es ;
+    rdfs:comment "Sistema en el que se juega (consola, PC, móvil)."@es .
+
+gg:Resena a owl:Class ;
+    rdfs:label "Reseña"@es ;
+    rdfs:comment "Valoración de un videojuego con puntuación y fuente."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass gg:Videojuego ;
+            owl:onProperty gg:valoraA ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        schema:Review .
+
+gg:Estudio a owl:Class ;
+    rdfs:label "Estudio"@es ;
+    rdfs:comment "Empresa que desarrolla y/o publica videojuegos."@es ;
+    rdfs:subClassOf schema:Organization .
+
+gg:Genero a owl:Class ;
+    rdfs:label "Género"@es ;
+    rdfs:comment "Categoría de juego; los géneros forman una jerarquía mediante esSubgeneroDe."@es .
+
+gg:Lanzamiento a owl:Class ;
+    rdfs:label "Lanzamiento"@es ;
+    rdfs:comment "Evento de salida de un videojuego en una plataforma, con fecha y región."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass gg:Plataforma ;
+            owl:onProperty gg:enPlataforma ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+gg:Videojuego a owl:Class ;
+    rdfs:label "Videojuego"@es ;
+    rdfs:comment "Título individual del catálogo."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty gg:desarrolladoPor ;
+            owl:someValuesFrom gg:Estudio ],
+        [ a owl:Restriction ;
+            owl:onProperty gg:tieneGenero ;
+            owl:someValuesFrom gg:Genero ] ;
+    owl:equivalentClass schema:VideoGame .
+
+[] a owl:Axiom ;
+    rdfs:comment "Ambas clases denotan exactamente el mismo conjunto: juegos electrónicos con interfaz e imagen en un dispositivo de video. Todo individuo de gg:Videojuego es un schema:VideoGame y viceversa."@es ;
+    owl:annotatedProperty owl:equivalentClass ;
+    owl:annotatedSource gg:Videojuego ;
+    owl:annotatedTarget schema:VideoGame .
+
+[] a owl:Axiom ;
+    rdfs:comment "En el proyecto una franquicia es una saga formada solo por videojuegos (Zelda, Hollow Knight, Hades), que es justo la definición de schema:VideoGameSeries."@es ;
+    owl:annotatedProperty owl:equivalentClass ;
+    owl:annotatedSource gg:Franquicia ;
+    owl:annotatedTarget schema:VideoGameSeries .
+
+[] a owl:Axiom ;
+    rdfs:comment "Wikidata Q59756366: 'Hades', juego de rol de acción de 2020 desarrollado por Supergiant Games. Coinciden título, desarrollador y año."@es ;
+    owl:annotatedProperty owl:sameAs ;
+    owl:annotatedSource gg:Hades ;
+    owl:annotatedTarget wd:Q59756366 .
+
+[] a owl:Axiom ;
+    rdfs:comment "Wikidata Q29300592: 'Hollow Knight', videojuego de 2017 de Team Cherry. Coinciden título, desarrollador y año."@es ;
+    owl:annotatedProperty owl:sameAs ;
+    owl:annotatedSource gg:HollowKnight ;
+    owl:annotatedTarget wd:Q29300592 .
+
+[] a owl:Axiom ;
+    rdfs:comment "Wikidata Q17185964: 'The Legend of Zelda: Breath of the Wild', acción-aventura de 2017 desarrollado por Nintendo. Coinciden título, desarrollador, género y año."@es ;
+    owl:annotatedProperty owl:sameAs ;
+    owl:annotatedSource gg:ZeldaBreathOfTheWild ;
+    owl:annotatedTarget wd:Q17185964 .
+
+[] a owl:Axiom ;
+    rdfs:comment "Wikidata Q7643396: 'Supergiant Games', desarrollador de videojuegos estadounidense. Coinciden nombre, país y es el desarrollador de Hades en ambas fuentes."@es ;
+    owl:annotatedProperty owl:sameAs ;
+    owl:annotatedSource gg:SupergiantGames ;
+    owl:annotatedTarget wd:Q7643396 .
+
+[] a owl:Axiom ;
+    rdfs:comment "Wikidata Q19610114: consola de videojuegos Nintendo Switch, fabricada por Nintendo y lanzada en 2017. Coinciden nombre, fabricante y tipo."@es ;
+    owl:annotatedProperty owl:sameAs ;
+    owl:annotatedSource gg:NintendoSwitch ;
+    owl:annotatedTarget wd:Q19610114 .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( gg:Videojuego gg:Estudio gg:Genero gg:Plataforma gg:Franquicia gg:Lanzamiento gg:Resena ) .
+

@@ -1,0 +1,124 @@
+
+======================================================================
+ 1. CARGA DEL ARCHIVO TURTLE
+======================================================================
+Archivo cargado: catalogo_videojuegos.ttl
+Total de triples: 378
+Clases OWL:              7
+Propiedades de objeto:   9
+Propiedades de datos:    17
+Individuos:              35
+
+======================================================================
+ 2. RECORRIDO DE TRIPLES: individuos por clase
+======================================================================
+gg:Estudio       (4): gg:Nintendo, gg:NintendoEPD, gg:SupergiantGames, gg:TeamCherry
+gg:Franquicia    (3): gg:SagaHades, gg:SagaHollowKnight, gg:SagaZelda
+gg:Genero        (8): gg:Accion, gg:AccionAventura, gg:Aventura, gg:Metroidvania, gg:Plataformas, gg:RPG, gg:RPGAccion, gg:Roguelike
+gg:Lanzamiento   (8): gg:Lanz_Hades_NintendoSwitch, gg:Lanz_Hades_PC, gg:Lanz_Hades_PlayStation5, gg:Lanz_HollowKnight_NintendoSwitch, gg:Lanz_HollowKnight_PC, gg:Lanz_ZeldaBreathOfTheWild_NintendoSwitch, gg:Lanz_ZeldaBreathOfTheWild_WiiU, gg:Lanz_ZeldaTearsOfTheKingdom_NintendoSwitch
+gg:Plataforma    (4): gg:NintendoSwitch, gg:PC, gg:PlayStation5, gg:WiiU
+gg:Resena        (4): gg:Resena_Hades, gg:Resena_HollowKnight, gg:Resena_ZeldaBOTW, gg:Resena_ZeldaTOTK
+gg:Videojuego    (4): gg:Hades, gg:HollowKnight, gg:ZeldaBreathOfTheWild, gg:ZeldaTearsOfTheKingdom
+
+======================================================================
+ 2b. Todos los triples cuyo sujeto es gg:Hades
+======================================================================
+gg:Hades  gg:clasificacionEdad         "ESRB T"
+gg:Hades  gg:desarrolladoPor           gg:SupergiantGames
+gg:Hades  gg:descripcion               "Roguelike de acción en el que Zagreus intenta escapar del inframundo griego."
+gg:Hades  gg:fechaLanzamientoOriginal  "2020-09-17"^^xsd:date
+gg:Hades  gg:modoJuego                 "Un jugador"
+gg:Hades  gg:perteneceAFranquicia      gg:SagaHades
+gg:Hades  gg:publicadoPor              gg:SupergiantGames
+gg:Hades  gg:tieneGenero               gg:RPGAccion
+gg:Hades  gg:tieneGenero               gg:Roguelike
+gg:Hades  gg:tieneLanzamiento          gg:Lanz_Hades_NintendoSwitch
+gg:Hades  gg:tieneLanzamiento          gg:Lanz_Hades_PC
+gg:Hades  gg:tieneLanzamiento          gg:Lanz_Hades_PlayStation5
+gg:Hades  gg:titulo                    "Hades"
+gg:Hades  rdf:type                     gg:Videojuego
+gg:Hades  rdf:type                     owl:NamedIndividual
+
+======================================================================
+ 3. RECUPERAR INFORMACIÓN DE UN RECURSO (ficha de un videojuego)
+======================================================================
+Título:       Hollow Knight
+Fecha:        2017-02-24
+Desarrollador: Team Cherry
+País estudio: Australia
+Géneros:      Metroidvania
+Franquicia:   Hollow Knight
+Lanzamiento:  PC (Microsoft Windows) el 2017-02-24 (Global)
+Lanzamiento:  Nintendo Switch el 2018-06-12 (Global)
+
+======================================================================
+ 4.1 SPARQL - Juegos de Acción o de cualquier subgénero de Acción (esSubgeneroDe*)
+======================================================================
+Título | Estudio | Género(s)
+----------------------------------------------------------------------
+Hades | Supergiant Games | RPG de acción, Roguelike
+Hollow Knight | Team Cherry | Metroidvania
+The Legend of Zelda: Breath of the Wild | Nintendo EPD | Acción-aventura
+The Legend of Zelda: Tears of the Kingdom | Nintendo EPD | Acción-aventura
+(4 resultado(s))
+
+======================================================================
+ 4.2 SPARQL - Juegos disponibles en Nintendo Switch después de 2018-01-01
+======================================================================
+Título | Fecha en Switch
+----------------------------------------------------------------------
+Hollow Knight | 2018-06-12
+Hades | 2020-09-17
+The Legend of Zelda: Tears of the Kingdom | 2023-05-12
+(3 resultado(s))
+
+======================================================================
+ 4.3 SPARQL - Recomendaciones: juegos que comparten franquicia o estudio
+======================================================================
+Juego | Relacionado con | Motivo
+----------------------------------------------------------------------
+The Legend of Zelda: Breath of the Wild | The Legend of Zelda: Tears of the Kingdom | Misma franquicia: The Legend of Zelda
+The Legend of Zelda: Breath of the Wild | The Legend of Zelda: Tears of the Kingdom | Mismo estudio: Nintendo EPD
+(2 resultado(s))
+
+======================================================================
+ 4.4 SPARQL - Puntuación por juego y promedio del catálogo
+======================================================================
+Título | Puntuación | Fuente
+----------------------------------------------------------------------
+The Legend of Zelda: Breath of the Wild | 97 | Metacritic (crítica)
+The Legend of Zelda: Tears of the Kingdom | 96 | Metacritic (crítica)
+Hades | 93 | Metacritic (crítica)
+Hollow Knight | 87 | Metacritic (crítica)
+(4 resultado(s))
+Promedio de puntuación: 93.25
+
+======================================================================
+ 4.5 SPARQL ASK - ¿Hay algún juego de Team Cherry en PlayStation 5?
+======================================================================
+Respuesta: False
+
+======================================================================
+ 5. CARGA DE LA ALINEACIÓN Y ENLACES (owl:equivalentClass / owl:sameAs)
+======================================================================
+Triples antes: 378 | después de unir la alineación: 428
+
+Instancias de schema:VideoGame obtenidas gracias a owl:equivalentClass:
+Título | Recurso equivalente en Wikidata
+----------------------------------------------------------------------
+Hades | wd:Q59756366
+Hollow Knight | wd:Q29300592
+The Legend of Zelda: Breath of the Wild | wd:Q17185964
+The Legend of Zelda: Tears of the Kingdom | 
+(4 resultado(s))
+
+======================================================================
+ 6. MANIPULACIÓN DEL GRAFO: agregar, consultar y eliminar triples
+======================================================================
+Se agregaron 5 triples -> total 433
+Puntuaciones de Hades ahora: [93, 90]
+Modo de juego actualizado con g.set(): Un jugador (sin multijugador)
+Grafo serializado en: catalogo_con_cambios.ttl
+Reseña de prueba eliminada -> total 428
+
+Prueba finalizada correctamente.
