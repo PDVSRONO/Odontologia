@@ -1,0 +1,16 @@
+PREFIX gg:     <http://example.org/gamegraph#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT DISTINCT ?juego1 ?juego2 ?motivo
+WHERE {
+  { ?a gg:perteneceAFranquicia ?f . ?b gg:perteneceAFranquicia ?f .
+    ?f gg:nombre ?n . BIND(CONCAT("Misma franquicia: ", ?n) AS ?motivo) }
+  UNION
+  { ?a gg:desarrolladoPor ?e . ?b gg:desarrolladoPor ?e .
+    ?e gg:nombre ?n . BIND(CONCAT("Mismo estudio: ", ?n) AS ?motivo) }
+  ?a gg:titulo ?juego1 . ?b gg:titulo ?juego2 .
+  FILTER (STR(?a) < STR(?b))
+}

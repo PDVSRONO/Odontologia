@@ -1,0 +1,4 @@
+PREFIX gg: <http://example.org/gamegraph#>
+
+SELECT (AVG(?p) AS ?prom)
+WHERE { ?r gg:puntuacion ?p }

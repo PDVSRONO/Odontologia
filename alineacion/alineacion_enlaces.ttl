@@ -77,3 +77,7 @@ gg:NintendoSwitch owl:sameAs wd:Q19610114 .
 # Caso descartado a propósito: el dios griego Hades también se llama "Hades" en
 # Wikidata, pero es una entidad distinta (personaje mitológico, no videojuego).
 # Tener el mismo nombre NO justifica un owl:sameAs.
+
+gg:ZeldaTearsOfTheKingdom owl:sameAs wd:Q64577191 .
+[] a owl:Axiom ; owl:annotatedSource gg:ZeldaTearsOfTheKingdom ; owl:annotatedProperty owl:sameAs ; owl:annotatedTarget wd:Q64577191 ;
+    rdfs:comment "Wikidata Q64577191: juego de Nintendo publicado en 2023. Coinciden título, estudio y año."@es .
