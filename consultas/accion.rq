@@ -1,0 +1,17 @@
+PREFIX gg:     <http://example.org/gamegraph#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?titulo ?estudio (GROUP_CONCAT(DISTINCT ?genero; separator=", ") AS ?generos)
+WHERE {
+  ?juego a gg:Videojuego ;
+         gg:titulo ?titulo ;
+         gg:desarrolladoPor/gg:nombre ?estudio ;
+         gg:tieneGenero ?g .
+  ?g gg:esSubgeneroDe* gg:Accion ;
+     gg:nombre ?genero .
+}
+GROUP BY ?titulo ?estudio
+ORDER BY ?titulo

@@ -1,0 +1,13 @@
+PREFIX gg: <http://example.org/gamegraph#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT DISTINCT ?titulo ?entidad ?etiqueta ?descripcion ?sitio
+WHERE {
+  ?juego gg:titulo ?titulo ; owl:sameAs ?entidad .
+  ?entidad rdfs:label ?etiqueta .
+  OPTIONAL { ?entidad schema:description ?descripcion }
+  OPTIONAL { ?entidad schema:url ?sitio }
+}
+ORDER BY ?sitio

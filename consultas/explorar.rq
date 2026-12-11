@@ -1,0 +1,10 @@
+PREFIX gg: <http://example.org/gamegraph#>
+
+SELECT DISTINCT ?juego ?titulo
+WHERE {
+  ?juego a gg:Videojuego ; gg:titulo ?titulo .
+  FILTER (CONTAINS(LCASE(STR(?titulo)), LCASE(?texto)))
+  FILTER (?genero = gg:Todos || EXISTS { ?juego gg:tieneGenero/gg:esSubgeneroDe* ?genero })
+  FILTER (?plataforma = gg:Todos || EXISTS { ?juego gg:tieneLanzamiento/gg:enPlataforma ?plataforma })
+}
+ORDER BY ?titulo

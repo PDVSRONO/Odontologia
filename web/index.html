@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo semántico de videojuegos</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="/">GameGraph</a>
+      <nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#consultas">Consultas SPARQL</a></nav>
+    </div>
+  </header>
+  <main class="contenedor">
+    <h1>Catálogo semántico<br>de videojuegos</h1>
+    <section id="catalogo" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Explorar juegos</h2>
+      <form id="filtros">
+        <div class="campo"><label for="q">Buscar por título</label><input id="q" type="search" name="q" placeholder="Hades, Zelda…"></div>
+        <div class="campo"><label for="genero">Género y subgéneros</label><select id="genero" name="genero"><option value="">Todos</option></select></div>
+        <div class="campo"><label for="plataforma">Plataforma</label><select id="plataforma" name="plataforma"><option value="">Todas</option></select></div>
+        <button>Buscar</button>
+      </form>
+      <p id="estado-juegos" class="estado" role="status"></p>
+      <div class="catalogo">
+        <ul id="juegos" aria-label="Juegos encontrados"></ul>
+        <article id="ficha" aria-labelledby="titulo-ficha" aria-busy="false">
+          <h3 id="titulo-ficha">Ficha del juego</h3>
+          <p id="estado-ficha" class="estado" role="status">Selecciona un juego para ver sus datos.</p>
+          <div id="datos-ficha"></div>
+        </article>
+      </div>
+    </section>
+    <section id="consultas" aria-labelledby="titulo-consultas">
+      <h2 id="titulo-consultas">Consultas SPARQL</h2>
+      <form id="consulta">
+        <div class="campo"><label for="consulta-id">Consulta del grafo</label><select id="consulta-id" required></select></div>
+        <button>Ejecutar consulta</button>
+      </form>
+      <p id="estado-consulta" class="estado" role="status"></p>
+      <div id="resultado"></div>
+    </section>
+  </main>
+</body>
+</html>

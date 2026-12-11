@@ -88,72 +88,25 @@ for lanz in g.objects(juego, GG.tieneLanzamiento):
     print(f"Lanzamiento:  {g.value(plat, GG.nombre)} el {g.value(lanz, GG.fecha)} ({g.value(lanz, GG.region)})")
 
 # ---------------------------------------------------------------- 4. SPARQL
-PREF = """
-PREFIX gg:     <http://example.org/gamegraph#>
-PREFIX owl:    <http://www.w3.org/2002/07/owl#>
-PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
-PREFIX schema: <https://schema.org/>
-"""
+def cargar_consulta(nombre):
+    return (BASE / "consultas" / (nombre + ".rq")).read_text(encoding="utf-8")
 
 titulo("4.1 SPARQL - Juegos de Acción o de cualquier subgénero de Acción (esSubgeneroDe*)")
-consulta(g, PREF + """
-SELECT ?titulo ?estudio (GROUP_CONCAT(DISTINCT ?genero; separator=", ") AS ?generos)
-WHERE {
-  ?juego a gg:Videojuego ;
-         gg:titulo ?titulo ;
-         gg:desarrolladoPor/gg:nombre ?estudio ;
-         gg:tieneGenero ?g .
-  ?g gg:esSubgeneroDe* gg:Accion ;
-     gg:nombre ?genero .
-}
-GROUP BY ?titulo ?estudio
-ORDER BY ?titulo
-""", ["Título", "Estudio", "Género(s)"])
+consulta(g, cargar_consulta("accion"), ["Título", "Estudio", "Género(s)"])
 
 titulo("4.2 SPARQL - Juegos disponibles en Nintendo Switch después de 2018-01-01")
-consulta(g, PREF + """
-SELECT ?titulo ?fecha
-WHERE {
-  ?juego gg:titulo ?titulo ;
-         gg:tieneLanzamiento ?l .
-  ?l gg:enPlataforma gg:NintendoSwitch ;
-     gg:fecha ?fecha .
-  FILTER (?fecha > "2018-01-01"^^xsd:date)
-}
-ORDER BY ?fecha
-""", ["Título", "Fecha en Switch"])
+consulta(g, cargar_consulta("switch"), ["Título", "Fecha en Switch"])
 
 titulo("4.3 SPARQL - Recomendaciones: juegos que comparten franquicia o estudio")
-consulta(g, PREF + """
-SELECT DISTINCT ?juego1 ?juego2 ?motivo
-WHERE {
-  { ?a gg:perteneceAFranquicia ?f . ?b gg:perteneceAFranquicia ?f .
-    ?f gg:nombre ?n . BIND(CONCAT("Misma franquicia: ", ?n) AS ?motivo) }
-  UNION
-  { ?a gg:desarrolladoPor ?e . ?b gg:desarrolladoPor ?e .
-    ?e gg:nombre ?n . BIND(CONCAT("Mismo estudio: ", ?n) AS ?motivo) }
-  ?a gg:titulo ?juego1 . ?b gg:titulo ?juego2 .
-  FILTER (STR(?a) < STR(?b))
-}
-""", ["Juego", "Relacionado con", "Motivo"])
+consulta(g, cargar_consulta("recomendaciones"), ["Juego", "Relacionado con", "Motivo"])
 
 titulo("4.4 SPARQL - Puntuación por juego y promedio del catálogo")
-consulta(g, PREF + """
-SELECT ?titulo ?puntuacion ?fuente
-WHERE {
-  ?r a gg:Resena ; gg:valoraA ?j ; gg:puntuacion ?puntuacion ; gg:fuente ?fuente .
-  ?j gg:titulo ?titulo .
-}
-ORDER BY DESC(?puntuacion)
-""", ["Título", "Puntuación", "Fuente"])
-for fila in g.query(PREF + "SELECT (AVG(?p) AS ?prom) WHERE { ?r gg:puntuacion ?p }"):
+consulta(g, cargar_consulta("puntuaciones"), ["Título", "Puntuación", "Fuente"])
+for fila in g.query(cargar_consulta("promedio")):
     print(f"Promedio de puntuación: {float(fila.prom):.2f}")
 
 titulo("4.5 SPARQL ASK - ¿Hay algún juego de Team Cherry en PlayStation 5?")
-r = g.query(PREF + """
-ASK { ?j gg:desarrolladoPor gg:TeamCherry ; gg:tieneLanzamiento/gg:enPlataforma gg:PlayStation5 . }
-""")
+r = g.query(cargar_consulta("team-cherry"))
 print("Respuesta:", r.askAnswer)
 
 # ---------------------------------------------------------------- 5. Alineación
@@ -163,15 +116,7 @@ g.parse(ARCHIVO_ALINEACION, format="turtle")
 print(f"Triples antes: {antes} | después de unir la alineación: {len(g)}")
 
 print("\nInstancias de schema:VideoGame obtenidas gracias a owl:equivalentClass:")
-consulta(g, PREF + """
-SELECT ?titulo ?externo
-WHERE {
-  ?clase owl:equivalentClass schema:VideoGame .
-  ?juego a ?clase ; gg:titulo ?titulo .
-  OPTIONAL { ?juego owl:sameAs ?externo }
-}
-ORDER BY ?titulo
-""", ["Título", "Recurso equivalente en Wikidata"])
+consulta(g, cargar_consulta("correspondencias"), ["Título", "Recurso equivalente en Wikidata"])
 
 # ---------------------------------------------------------------- 6. Manipulación
 titulo("6. MANIPULACIÓN DEL GRAFO: agregar, consultar y eliminar triples")

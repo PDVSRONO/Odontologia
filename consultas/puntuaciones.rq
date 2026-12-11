@@ -1,0 +1,12 @@
+PREFIX gg:     <http://example.org/gamegraph#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?titulo ?puntuacion ?fuente
+WHERE {
+  ?r a gg:Resena ; gg:valoraA ?j ; gg:puntuacion ?puntuacion ; gg:fuente ?fuente .
+  ?j gg:titulo ?titulo .
+}
+ORDER BY DESC(?puntuacion)
